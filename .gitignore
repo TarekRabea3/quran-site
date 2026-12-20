@@ -1,0 +1,19 @@
+# ملفات النظام والمحررات
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# إعدادات Claude Code المحلية
+.claude/
+
+# لو اتسطّبت أي حاجة بـ npm في المستقبل
+node_modules/
+npm-debug.log*
+*.log
+
+# ملفات مؤقتة
+*.tmp
+.env

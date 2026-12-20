@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>موبايل: صفحة السورة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Amiri+Quran&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 1350px; position: relative; overflow: hidden; background: #F7F1E3; color: #1F1B16; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; display: flex; flex-direction: column">
+
+<header style="flex: none; display: flex; align-items: center; gap: 4px; padding: 8px 8px; background: #FBF7EE; border-bottom: 1px solid #E4D9BF">
+<a href="MobileHome.dc.html" aria-label="رجوع" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #3F5232"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a>
+<span style="flex: 1; font-family: Amiri, serif; font-size: 22px; font-weight: 700">الفاتحة</span>
+<button aria-label="تكبير الخط" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: #3F5232; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 18 9 6l5 12M6 14h6M16 10h6M19 7v6"></path></svg></button>
+<button aria-label="الوضع الليلي" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: #3F5232; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path></svg></button>
+</header>
+
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 16px 0; display: flex; flex-direction: column; gap: 14px">
+<section style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 16px; border: 1.5px solid #B08A3E; border-radius: 18px; background: #FFFFFF; text-align: center">
+<svg width="120" height="14" viewBox="0 0 160 18" aria-hidden="true"><path d="M0 9h62M98 9h62" stroke="#B08A3E" stroke-width="1.4"></path><rect x="72" y="2" width="14" height="14" transform="rotate(45 79 9)" fill="none" stroke="#B08A3E" stroke-width="1.6"></rect></svg>
+<h1 style="margin: 0; font-family: Amiri, serif; font-size: 32px; font-weight: 700; line-height: 1.35">سورة الفاتحة</h1>
+<span style="font-size: 13px; color: #6B6253">مكية · ٧ آيات · الجزء الأول</span>
+</section>
+
+<section style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E4D9BF; border-radius: 18px; overflow: hidden">
+<sc-for list="{{ayat}}" as="a" hint-placeholder-count="7">
+<div style="padding: 14px 16px 10px; border-bottom: 1px solid #F0E8D4; background: {{a.bg}}">
+<p style="margin: 0; font-family: 'Amiri Quran', Amiri, serif; font-size: 25px; line-height: 2.05; color: {{a.fg}}">{{a.text}} <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px; border: 1.5px solid #B08A3E; border-radius: 50%; font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 13px; font-weight: 600; color: #7A5D24; vertical-align: middle; line-height: 1">{{a.n}}</span></p>
+<div style="display: flex; gap: 4px; margin-top: 4px">
+<button aria-label="{{a.playLabel}}" onClick="{{a.play}}" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: #3F5232; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 12 7 18V6z" transform="rotate(180 12 12)"></path></svg></button>
+<button aria-label="{{a.tafsirLabel}}" aria-expanded="{{a.open}}" onClick="{{a.tafsir}}" style="height: 44px; padding: 0 12px; border: 0; border-radius: 22px; background: transparent; color: #3F5232; display: flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; font-weight: 500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9.5 4.5 6.5 4 3 4v15c3.5 0 6.5.5 9 2 2.5-1.5 5.5-2 9-2V4c-3.5 0-6.5.5-9 2zM12 6v15"></path></svg>تفسير</button>
+<button aria-label="{{a.markLabel}}" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: #3F5232; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg></button>
+<button aria-label="{{a.shareLabel}}" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: #3F5232; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"></path></svg></button>
+</div>
+<sc-if value="{{a.showTafsir}}" hint-placeholder-val="{{ false }}">
+<div style="margin: 4px 0 6px; padding: 12px 14px; border-radius: 12px; background: #F4EEDD; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 600; color: #5C4A1F">التفسير الميسر</span>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3A342B">[نص التفسير الميسر للآية يظهر هنا من مصدر التفسير]</p>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</section>
+</div>
+
+<div style="flex: none; padding: 12px 16px 16px; background: #3F5232; color: #FBF7EE; border-radius: 22px 22px 0 0; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 600">{{nowPlaying}}</span>
+<span style="font-size: 13px; color: #E0D7C2">مشاري راشد العفاسي</span>
+</span>
+<button aria-label="الآية السابقة" onClick="{{prev}}" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: #FBF7EE; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12 18 18V6z" transform="rotate(180 12 12)"></path></svg></button>
+<button aria-label="إيقاف مؤقت" style="width: 52px; height: 52px; border: 0; border-radius: 50%; background: #F7F1E3; color: #2B3A22; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg></button>
+<button aria-label="الآية التالية" onClick="{{next}}" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: #FBF7EE; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12 18 18V6z"></path></svg></button>
+</div>
+<div style="height: 4px; border-radius: 2px; background: rgba(251,247,238,0.25); overflow: hidden"><div style="width: {{progress}}; height: 100%; background: #E2C88A; margin-right: 0"></div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1350}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cur: 1, open: 3 }; }
+  renderVals() {
+    const { cur, open } = this.state;
+    const txt = [
+      'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+      'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',
+      'الرَّحْمَٰنِ الرَّحِيمِ',
+      'مَالِكِ يَوْمِ الدِّينِ',
+      'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ',
+      'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ',
+      'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ'
+    ];
+    const nums = ['١','٢','٣','٤','٥','٦','٧'];
+    const ayat = txt.map((text, i) => ({
+      text, n: nums[i],
+      bg: i === cur ? '#F6EBCB' : '#FFFFFF',
+      fg: i === cur ? '#2B3A22' : '#1F1B16',
+      showTafsir: i === open,
+      open: i === open ? 'true' : 'false',
+      play: () => this.setState({ cur: i }),
+      tafsir: () => this.setState({ open: open === i ? -1 : i }),
+      playLabel: 'تشغيل الآية ' + (i + 1),
+      tafsirLabel: 'تفسير الآية ' + (i + 1),
+      markLabel: 'حفظ الآية ' + (i + 1),
+      shareLabel: 'مشاركة الآية ' + (i + 1)
+    }));
+    return {
+      ayat,
+      nowPlaying: 'الفاتحة · الآية ' + nums[cur],
+      progress: Math.round(((cur + 1) / 7) * 100) + '%',
+      prev: () => this.setState({ cur: Math.max(0, cur - 1) }),
+      next: () => this.setState({ cur: Math.min(6, cur + 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>

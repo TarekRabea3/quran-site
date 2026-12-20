@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>[اسم الموقع]</title>
+  <meta name="theme-color" content="#FBF7EE">
+  <!-- التطبيق (PWA) والأيقونات -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="[اسم الموقع]">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <!-- الوضع الليلي وحجم الخط لازم يتطبقوا قبل ما الصفحة تظهر -->
+  <script src="js/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/pages/surah.js"></script>
+</head>
+<body>
+
+  <!-- ===== الشريط العلوي ===== -->
+  <header class="site-header">
+    <div class="reader-header__inner">
+      <a class="reader-header__back" id="back-link" href="index.html" aria-label="كل السور">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        <span class="reader-header__back-label" aria-hidden="true">كل السور</span>
+      </a>
+
+      <!-- القلب بين الوضعين (الاختيار بيتحفظ) -->
+      <div class="tabs reader-header__tabs" role="tablist" aria-label="طريقة العرض">
+        <button role="tab" type="button" id="mode-reading" data-mode="reading" aria-controls="reader" aria-selected="true">قراءة</button>
+        <button role="tab" type="button" id="mode-tadabbur" data-mode="tadabbur" aria-controls="reader" aria-selected="false" tabindex="-1">تدبّر</button>
+      </div>
+
+      <div class="reader-header__tools">
+        <button class="icon-btn icon-btn--plain" type="button" id="play-all" aria-label="تشغيل الكل">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l11-7z" fill="currentColor" stroke="none" transform="rotate(180 12 12)"/></svg>
+        </button>
+        <button class="icon-btn icon-btn--plain" type="button" id="font-btn" aria-label="حجم الخط" aria-expanded="false" aria-controls="font-popover">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 9 6l5 12M6 14h6M16 10h6M19 7v6"/></svg>
+        </button>
+        <div class="font-popover" id="font-popover" hidden>
+          <button class="icon-btn" type="button" data-font-step="-1" aria-label="تصغير الخط">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+          </button>
+          <span class="font-popover__level" id="font-level" aria-live="polite"></span>
+          <button class="icon-btn" type="button" data-font-step="1" aria-label="تكبير الخط">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+        <button class="icon-btn icon-btn--plain" type="button" data-theme-toggle aria-label="الوضع الليلي">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== الآيات ===== -->
+  <main class="container container--mushaf reader" id="reader" role="tabpanel" aria-labelledby="mode-reading">
+    <p class="reader-status">جاري التحميل…</p>
+  </main>
+
+  <!-- ===== أدوات الآية المختارة (وضع القراءة) ===== -->
+  <div class="ayah-sheet" id="ayah-sheet" role="dialog" aria-labelledby="sheet-label" hidden>
+    <div class="ayah-sheet__handle" aria-hidden="true"></div>
+    <div class="ayah-sheet__head">
+      <span class="ayah-sheet__label" id="sheet-label"></span>
+      <button class="icon-btn icon-btn--plain ayah-sheet__close" type="button" id="sheet-close" aria-label="إغلاق">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="ayah-sheet__actions">
+      <button class="btn btn--primary" type="button" data-action="play">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12l10-6z" fill="currentColor" transform="rotate(180 12 12)"/></svg>استماع
+      </button>
+      <button class="btn btn--secondary" type="button" data-action="tafsir">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.5 4.5 6.5 4 3 4v15c3.5 0 6.5.5 9 2 2.5-1.5 5.5-2 9-2V4c-3.5 0-6.5.5-9 2zM12 6v15"/></svg>تفسير
+      </button>
+      <button class="btn btn--secondary" type="button" data-action="bookmark">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>حفظ
+      </button>
+      <button class="btn btn--secondary" type="button" data-action="share">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>مشاركة
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== التفسير الميسر (وضع القراءة) ===== -->
+  <div class="tafsir-sheet" id="tafsir-sheet" role="dialog" aria-labelledby="tafsir-title" hidden>
+    <div class="ayah-sheet__handle" aria-hidden="true"></div>
+    <div class="tafsir-sheet__head">
+      <div class="tafsir-sheet__titles">
+        <h2 class="tafsir-box__title" id="tafsir-title">التفسير الميسر</h2>
+        <span class="tafsir-sheet__label" id="tafsir-label"></span>
+      </div>
+      <button class="icon-btn icon-btn--plain" type="button" id="tafsir-close" aria-label="إغلاق التفسير">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <p class="tafsir-sheet__body" id="tafsir-body"></p>
+    <span class="tafsir-box__source">مجمع الملك فهد لطباعة المصحف الشريف، عن طريق <a href="http://tanzil.net/trans/" target="_blank" rel="noopener">Tanzil.net</a></span>
+  </div>
+
+  <!-- ===== مشغل التلاوة ===== -->
+  <section class="player" id="player" aria-label="مشغل التلاوة" hidden>
+    <div class="player__row">
+      <div class="player__info">
+        <span class="player__title" data-player-title aria-live="polite"></span>
+        <span class="player__source">
+          <label class="sr-only" for="player-reciter">القارئ</label>
+          <select class="player__reciter" id="player-reciter" data-player-reciter></select>
+        </span>
+      </div>
+      <button class="player__btn" type="button" data-player-prev aria-label="الآية السابقة">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12 18 18V6z" transform="rotate(180 12 12)"/></svg>
+      </button>
+      <button class="player__btn player__btn--main" type="button" data-player-toggle aria-label="تشغيل">
+        <svg viewBox="0 0 24 24" aria-hidden="true"></svg>
+      </button>
+      <button class="player__btn" type="button" data-player-next aria-label="الآية التالية">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12 18 18V6z"/></svg>
+      </button>
+      <button class="player__btn player__btn--close" type="button" data-player-close aria-label="إيقاف وإغلاق المشغل">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="player__bottom">
+      <div class="player__progress" aria-hidden="true"><span data-player-progress></span></div>
+      <a class="player__credit" href="https://everyayah.com" target="_blank" rel="noopener">التلاوة من EveryAyah</a>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ===== الفوتر ===== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>نص القرآن الكريم من <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil.net</a> · <a href="about.html">عن الموقع</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

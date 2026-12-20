@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تابلت: وضع القراءة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Amiri+Quran&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+</style>
+</helmet>
+<div dir="rtl" style="width: 834px; height: 1194px; position: relative; overflow: hidden; background: #F7F1E3; color: #1F1B16; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; display: flex; flex-direction: column">
+
+<header style="flex: none; display: flex; align-items: center; gap: 4px; padding: 10px 24px; background: #FBF7EE; border-bottom: 1px solid #E4D9BF">
+<a href="MobileHome.dc.html" aria-label="رجوع" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #3F5232"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a>
+<div role="tablist" aria-label="طريقة العرض" style="flex: none; width: 260px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; padding: 3px; background: #EDE4CE; border-radius: 12px">
+<a role="tab" aria-selected="true" href="#" style="display: flex; align-items: center; justify-content: center; height: 38px; border-radius: 9px; background: #FFFFFF; color: #2B3A22; font-weight: 600; font-size: 15px; text-decoration: none; box-shadow: 0 1px 4px rgba(0,0,0,0.08)">قراءة</a>
+<a role="tab" aria-selected="false" href="MobileSurah.dc.html" style="display: flex; align-items: center; justify-content: center; height: 38px; border-radius: 9px; color: #5A5145; font-weight: 600; font-size: 15px; text-decoration: none">تدبّر</a>
+</div>
+<button aria-label="الإعدادات" style="width: 44px; height: 44px; border: 0; background: transparent; color: #3F5232; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 18 9 6l5 12M6 14h6M16 10h6M19 7v6"></path></svg></button>
+</header>
+
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 24px 56px 0">
+<div style="background: #FFFDF7; border: 1.5px solid #B08A3E; border-radius: 6px; padding: 5px">
+<div style="border: 1px solid #D9C28E; border-radius: 3px; padding: 28px 36px; display: flex; flex-direction: column; gap: 20px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: center; height: 52px; border: 1.5px solid #B08A3E; border-radius: 26px; background: #F4ECD6">
+<span style="font-family: Amiri, serif; font-size: 24px; font-weight: 700; color: #3F5232">{{g.title}}</span>
+</div>
+<sc-if value="{{g.bism}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; text-align: center; font-family: 'Amiri Quran', Amiri, serif; font-size: 27px; line-height: 2">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+</sc-if>
+<p style="margin: 0; text-align: justify; text-align-last: center; font-family: 'Amiri Quran', Amiri, serif; font-size: 31px; line-height: 2.25">
+<sc-for list="{{g.ayat}}" as="a" hint-placeholder-count="6">
+<a href="#" onClick="{{a.pick}}" style="text-decoration: none; color: #1F1B16; background: {{a.bg}}; border-radius: 6px">{{a.text}}</a> <span aria-label="{{a.label}}" style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin: 0 4px; border: 1.5px solid #B08A3E; border-radius: 50%; font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 14px; font-weight: 600; color: #7A5D24; vertical-align: middle; line-height: 1">{{a.n}}</span>
+</sc-for>
+</p>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 120px; right: 120px; bottom: 24px; padding: 10px 18px 18px; background: #FBF7EE; border: 1px solid #E4D9BF; border-radius: 22px; box-shadow: 0 -8px 24px rgba(31,27,22,0.12); display: flex; flex-direction: column; gap: 12px">
+<div style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #D9CBA6"></div>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="font-family: Amiri, serif; font-size: 20px; font-weight: 700">{{selLabel}}</span>
+<button aria-label="إغلاق" onClick="{{clear}}" style="width: 44px; height: 44px; border: 0; background: transparent; color: #5A5145; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<button style="height: 64px; border: 0; border-radius: 14px; background: #3F5232; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 12 7 18V6z" transform="rotate(180 12 12)"></path></svg>استماع</button>
+<button style="height: 64px; border: 1px solid #E4D9BF; border-radius: 14px; background: #FFFFFF; color: #3F5232; font: inherit; font-size: 13px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9.5 4.5 6.5 4 3 4v15c3.5 0 6.5.5 9 2 2.5-1.5 5.5-2 9-2V4c-3.5 0-6.5.5-9 2zM12 6v15"></path></svg>تفسير</button>
+<button style="height: 64px; border: 1px solid #E4D9BF; border-radius: 14px; background: #FFFFFF; color: #3F5232; font: inherit; font-size: 13px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg>حفظ</button>
+<button style="height: 64px; border: 1px solid #E4D9BF; border-radius: 14px; background: #FFFFFF; color: #3F5232; font: inherit; font-size: 13px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"></path></svg>مشاركة</button>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":834,"height":1194}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: '1-1' }; }
+  renderVals() {
+    const sel = this.state.sel;
+    const digits = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+    const data = [
+      { title: 'سورة الفاتحة', name: 'الفاتحة', bism: false, ayat: [
+        'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+        'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',
+        'الرَّحْمَٰنِ الرَّحِيمِ',
+        'مَالِكِ يَوْمِ الدِّينِ',
+        'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ',
+        'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ',
+        'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ'
+      ]},
+      { title: 'سورة البقرة', name: 'البقرة', bism: true, ayat: [
+        'الم',
+        'ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ هُدًى لِّلْمُتَّقِينَ',
+        'الَّذِينَ يُؤْمِنُونَ بِالْغَيْبِ وَيُقِيمُونَ الصَّلَاةَ وَمِمَّا رَزَقْنَاهُمْ يُنفِقُونَ',
+        'وَالَّذِينَ يُؤْمِنُونَ بِمَا أُنزِلَ إِلَيْكَ وَمَا أُنزِلَ مِن قَبْلِكَ وَبِالْآخِرَةِ هُمْ يُوقِنُونَ',
+        'أُولَٰئِكَ عَلَىٰ هُدًى مِّن رَّبِّهِمْ وَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ'
+      ]}
+    ];
+    let selLabel = '';
+    const groups = data.map((g, gi) => ({
+      title: g.title, bism: g.bism,
+      ayat: g.ayat.map((text, i) => {
+        const key = gi + '-' + i;
+        if (key === sel) selLabel = g.name + ' · الآية ' + digits(i + 1);
+        return { text, n: digits(i + 1), label: 'الآية ' + (i + 1),
+          bg: key === sel ? '#F1E2B8' : 'transparent',
+          pick: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ sel: key }); } };
+      })
+    }));
+    return { groups, hasSel: !!sel, selLabel, clear: () => this.setState({ sel: '' }) };
+  }
+}
+</script>
+</body>
+</html>

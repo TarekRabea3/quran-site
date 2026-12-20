@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>موبايل: خطة الختمة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 960px; overflow: hidden; background: #F7F1E3; color: #1F1B16; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; display: flex; flex-direction: column">
+
+<header style="flex: none; display: flex; align-items: center; gap: 4px; padding: 8px; background: #FBF7EE; border-bottom: 1px solid #E4D9BF">
+<a href="MobileHome.dc.html" aria-label="رجوع" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #3F5232"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a>
+<span style="flex: 1; font-family: Amiri, serif; font-size: 22px; font-weight: 700">خطة الختمة</span>
+</header>
+
+<div style="flex: 1; min-height: 0; padding: 18px 16px; display: flex; flex-direction: column; gap: 16px">
+<section style="padding: 20px; border-radius: 20px; background: #3F5232; color: #FBF7EE; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-family: Amiri, serif; font-size: 28px; font-weight: 700">ختمة رمضان</h1>
+<span style="font-size: 14px; color: #E7DEC8">اختار المدة</span>
+</div>
+<div role="radiogroup" aria-label="مدة الختمة" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<button role="radio" aria-checked="false" style="height: 44px; border: 1px solid rgba(251,247,238,0.35); border-radius: 12px; background: transparent; color: #FBF7EE; font: inherit; font-size: 14px; font-weight: 600">١٥ يوم</button>
+<button role="radio" aria-checked="true" style="height: 44px; border: 0; border-radius: 12px; background: #F7F1E3; color: #2B3A22; font: inherit; font-size: 14px; font-weight: 600">٣٠ يوم</button>
+<button role="radio" aria-checked="false" style="height: 44px; border: 1px solid rgba(251,247,238,0.35); border-radius: 12px; background: transparent; color: #FBF7EE; font: inherit; font-size: 14px; font-weight: 600">٦٠ يوم</button>
+</div>
+<div style="display: flex; align-items: baseline; gap: 8px">
+<span style="font-size: 40px; font-weight: 600; line-height: 1">{{doneN}}</span>
+<span style="font-size: 15px; color: #E7DEC8">من ٣٠ يوم</span>
+</div>
+<div style="height: 8px; border-radius: 4px; background: rgba(251,247,238,0.2); display: flex; overflow: hidden"><div style="width: {{pct}}; background: #E2C88A"></div></div>
+</section>
+
+<section style="padding: 18px; border-radius: 18px; background: #FFFFFF; border: 1.5px solid #B08A3E; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 600; color: #6B5320">ورد النهارده</span>
+<span style="font-family: Amiri, serif; font-size: 26px; font-weight: 700">{{todayJuz}}</span>
+<span style="font-size: 14px; color: #6B6253">{{todayRange}}</span>
+<div style="display: flex; gap: 8px">
+<a href="MobileReading.dc.html" style="flex: 1; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #3F5232; color: #FFFFFF; font-weight: 600; text-decoration: none">ابدأ القراءة</a>
+<button onClick="{{markDone}}" style="flex: 1; height: 48px; border: 1px solid #D9CBA6; border-radius: 12px; background: #FFFFFF; color: #3F5232; font: inherit; font-weight: 600">خلّصت الورد</button>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">أيام الختمة</h2>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="30">
+<span aria-label="{{d.label}}" style="height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 12px; font-size: 15px; font-weight: 600; background: {{d.bg}}; color: {{d.fg}}; border: {{d.border}}">{{d.n}}</span>
+</sc-for>
+</div>
+</section>
+
+<a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4D9BF; text-decoration: none; color: #1F1B16">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B08A3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"></path></svg>
+<span style="flex: 1; font-weight: 600">دعاء ختم القرآن</span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A8072" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg>
+</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":960}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { done: 11 }; }
+  renderVals() {
+    const done = this.state.done;
+    const ar = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+    const names = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'];
+    const starts = ['الفاتحة ١','البقرة ١٤٢','البقرة ٢٥٣','آل عمران ٩٣','النساء ٢٤','النساء ١٤٨','المائدة ٨٢','الأنعام ١١١','الأعراف ٨٨','الأنفال ٤١','التوبة ٩٣','هود ٦','يوسف ٥٣','الحجر ١','الإسراء ١','الكهف ٧٥','الأنبياء ١','المؤمنون ١','الفرقان ٢١','النمل ٥٦','العنكبوت ٤٦','الأحزاب ٣١','يس ٢٨','الزمر ٣٢','فصلت ٤٧','الأحقاف ١','الذاريات ٣١','المجادلة ١','الملك ١','النبأ ١'];
+    const today = Math.min(done, 29);
+    const days = Array.from({ length: 30 }, (_, i) => {
+      const isDone = i < done, isToday = i === done;
+      return { n: ar(i + 1), label: 'اليوم ' + (i + 1) + (isDone ? '، تم' : ''),
+        bg: isDone ? '#3F5232' : '#FFFFFF', fg: isDone ? '#FFFFFF' : (isToday ? '#2B3A22' : '#6B6253'),
+        border: isToday ? '2px solid #B08A3E' : (isDone ? '0' : '1px solid #E4D9BF') };
+    });
+    return {
+      days, doneN: ar(done), pct: Math.round(done / 30 * 100) + '%',
+      todayJuz: done >= 30 ? 'تمت الختمة' : 'الجزء ' + names[today],
+      todayRange: done >= 30 ? 'تقبل الله منك' : 'يبدأ من سورة ' + starts[today],
+      markDone: () => this.setState({ done: Math.min(30, done + 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>
