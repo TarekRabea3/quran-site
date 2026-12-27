@@ -6,6 +6,17 @@
   "description": "أدوات تجهيز البيانات وتطبيق الأندرويد. الموقع نفسه ملفات static ومش محتاج npm.",
   "scripts": {
     "data": "node scripts/build-data.mjs",
-    "check": "node scripts/check-prayer-times.mjs"
+    "check": "node scripts/check-prayer-times.mjs",
+    "app": "node scripts/build-app.mjs && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/share": "^9.0.3",
+    "@capacitor/splash-screen": "^9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
   }
 }

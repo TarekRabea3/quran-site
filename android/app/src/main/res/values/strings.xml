@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ربيع القرآن</string>
+    <string name="title_activity_main">ربيع القرآن</string>
+    <string name="package_name">com.rabiequran.app</string>
+    <string name="custom_url_scheme">com.rabiequran.app</string>
+</resources>

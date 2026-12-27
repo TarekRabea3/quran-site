@@ -27,6 +27,8 @@ function updateThemeButtons() {
   const dark = window.Theme.isDark();
   // لون شريط المتصفح/التطبيق على الموبايل
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#131D2F' : '#FBF7EE');
+  // التطبيق: لون الساعة والبطارية فوق يمشي مع الوضع
+  if (isApp) globalThis.Capacitor.Plugins.SystemBars?.setStyle({ style: dark ? 'DARK' : 'LIGHT' });
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     btn.setAttribute('aria-label', dark ? 'الوضع النهاري' : 'الوضع الليلي');
     const svg = btn.querySelector('svg');

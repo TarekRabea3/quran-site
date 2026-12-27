@@ -17,3 +17,13 @@ npm-debug.log*
 # ملفات مؤقتة
 *.tmp
 .env
+
+# تطبيق الأندرويد: ملفات بتتولد لوحدها
+www/
+android/app/src/main/res/raw/
+
+# مفتاح التوقيع وكلمات السر: ما يترفعوش أبداً
+*.jks
+*.keystore
+keystore.properties
+key.properties

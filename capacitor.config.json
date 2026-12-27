@@ -1,0 +1,9 @@
+{
+  "appId": "com.rabiequran.app",
+  "appName": "ربيع القرآن",
+  "webDir": "www",
+  "android": { "backgroundColor": "#F7F1E3" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 600, "backgroundColor": "#F7F1E3" }
+  }
+}

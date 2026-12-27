@@ -184,8 +184,9 @@ async function appState() {
   const st = await Adhan.status();
   $('adhan-on').textContent = settings.on ? 'اقفل الأذان' : 'فعّل الأذان';
   $('adhan-on').setAttribute('aria-pressed', String(settings.on));
-  $('sound-state').textContent = settings.on
-    ? 'الأذان شغال، وهيأذن في ميعاده حتى لو التطبيق والشاشة مقفولين.'
+  $('sound-state').textContent = settings.on && !st.notifications
+    ? 'الأذان محتاج إذن الإشعارات عشان يشتغل.'
+    : settings.on ? 'الأذان شغال، وهيأذن في ميعاده حتى لو التطبيق والشاشة مقفولين.'
     : 'الأذان مقفول. فعّله عشان يأذن في ميعاده حتى لو التطبيق مقفول.';
 
   // كل إذن ناقص ليه شرح وزرار. لو اترفض، باقي التطبيق شغال عادي
@@ -228,6 +229,12 @@ function setupApp() {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') syncAdhan().then(refresh);
   });
+  // شريط الإيقاف بيظهر طول ما الأذان شغال والتطبيق مفتوح
+  Adhan.addListener('adhan', ({ playing, name }) => {
+    $('adhan-text').textContent = `أذان ${name}`;
+    $('adhan-bar').hidden = !playing;
+  });
+  $('adhan-stop').addEventListener('click', () => Adhan.stop());
   refresh();
 }
 
