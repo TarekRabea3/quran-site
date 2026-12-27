@@ -16,7 +16,7 @@
 // زوّد رقم النسخة اللي تحت عشان الأجهزة تاخد النسخة الجديدة.
 // ===================================================
 
-const VERSION = 'v3'; // v3: مواقيت الصلاة والأذان، والخطوط بقت محلية
+const VERSION = 'v4'; // v3: مواقيت الصلاة والأذان، والخطوط بقت محلية
 const SHELL_CACHE = `shell-${VERSION}`;
 const DATA_CACHE = 'quran-data-v1'; // نفس الاسم في js/offline.js
 const SOUND_CACHE = 'sounds-v1'; // نفس الاسم في js/offline.js
