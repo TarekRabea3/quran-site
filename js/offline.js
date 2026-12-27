@@ -5,7 +5,7 @@
 
 // نفس الأسماء في sw.js
 const DATA_CACHE = 'quran-data-v1';
-const SOUND_CACHE = 'sounds-v1';
+const SOUND_CACHE = 'sounds-v2';
 
 const pad3 = (n) => String(n).padStart(3, '0');
 
@@ -39,8 +39,8 @@ export async function downloadInBackground() {
   if (!offlineSupported() || !navigator.onLine || navigator.connection?.saveData) return;
   if (/(^|-)2g$/.test(navigator.connection?.effectiveType || '')) return;
   try {
-    if (sessionStorage.getItem('offline-started')) return;
-    sessionStorage.setItem('offline-started', '1');
+    if (sessionStorage.getItem('offline-started') === SOUND_CACHE) return; // ملفات أذان جديدة تنزل على طول
+    sessionStorage.setItem('offline-started', SOUND_CACHE);
   } catch { /* التخزين مقفول */ }
   try {
     await navigator.serviceWorker.ready;

@@ -16,10 +16,10 @@
 // زوّد رقم النسخة اللي تحت عشان الأجهزة تاخد النسخة الجديدة.
 // ===================================================
 
-const VERSION = 'v4'; // v3: مواقيت الصلاة والأذان، والخطوط بقت محلية
+const VERSION = 'v5'; // v5: صوت أذان جديد
 const SHELL_CACHE = `shell-${VERSION}`;
 const DATA_CACHE = 'quran-data-v1'; // نفس الاسم في js/offline.js
-const SOUND_CACHE = 'sounds-v1'; // نفس الاسم في js/offline.js
+const SOUND_CACHE = 'sounds-v2'; // نفس الاسم في js/offline.js. زوّد الرقم لو ملف أذان اتغير
 const KEEP = [SHELL_CACHE, DATA_CACHE, SOUND_CACHE];
 
 // كل ملفات الواجهة (مسارات نسبية لمكان sw.js)
