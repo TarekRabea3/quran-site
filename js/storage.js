@@ -10,6 +10,7 @@ const KEYS = {
   bookmarks: 'bookmarks', // [{ s, a, t }] الآيات المحفوظة (t = وقت الحفظ)
   khatma: 'khatma',       // { days, done } خطة الختمة
   azkar: 'azkar',         // { date, counts: { "morning:z1": 2 } } عدّاد الأذكار للنهارده
+  prayer: 'rabie-prayer', // { city, geo, mode, adj, on } مواقيت الصلاة
 };
 
 function getJSON(key, fallback = null) {
@@ -108,4 +109,23 @@ export function resetAzkar(prefix) {
   const counts = getAzkarCounts();
   for (const k of Object.keys(counts)) if (k.startsWith(prefix)) delete counts[k];
   setJSON(KEYS.azkar, { date: todayKey(), counts });
+}
+
+// ---------- مواقيت الصلاة ----------
+// city = رقم المدينة في js/prayer-times.js، geo = [lat, lng] لو الزائر استخدم موقعه (بيفضل على الجهاز)
+// mode = { fajr: 'full' | 'short' | 'off' }، adj = { fajr: دقايق }، on = الأذان متفعّل في التطبيق
+const isObject = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+export function getPrayerSettings() {
+  const v = getJSON(KEYS.prayer);
+  const s = isObject(v) ? v : {};
+  return {
+    city: isInt(s.city, 0, 26) ? s.city : 0,
+    geo: Array.isArray(s.geo) && s.geo.length === 2 && s.geo.every(Number.isFinite) ? s.geo : null,
+    mode: isObject(s.mode) ? s.mode : {},
+    adj: isObject(s.adj) ? s.adj : {},
+    on: s.on === true,
+  };
+}
+export function setPrayerSettings(s) {
+  setJSON(KEYS.prayer, s);
 }

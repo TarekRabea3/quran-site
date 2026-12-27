@@ -8,6 +8,8 @@
 
 import { SITE_NAME, FATHER_NAME } from './config.js';
 import { getLastRead } from './storage.js';
+import { isApp, syncAdhan } from './native.js';
+import { downloadInBackground } from './offline.js';
 
 // أي عنصر عليه data-site-name أو data-father-name بياخد الاسم من config.js
 document.querySelectorAll('[data-site-name]').forEach((el) => { el.textContent = SITE_NAME; });
@@ -50,10 +52,19 @@ if (lastRead) {
   });
 }
 
-// ---------- التشغيل من غير نت (PWA) ----------
-// sw.js بيحفظ الموقع على الجهاز. ما بيشتغلش لو الصفحة مفتوحة كملف (file://)
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+// ---------- التطبيق ----------
+if (isApp) {
+  document.documentElement.classList.add('is-app');
+  syncAdhan(); // نجدد مواعيد الأذان كل ما التطبيق يتفتح
+}
+
+// ---------- التشغيل من غير نت (الموقع) ----------
+// sw.js بيحفظ الموقع على الجهاز، وبعدها بننزّل المصحف والتفسير والأذان في الخلفية.
+// التطبيق مش محتاج ده: كل الملفات جواه. وما بيشتغلش لو الصفحة مفتوحة كملف (file://)
+if (!isApp && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch((err) => console.error('Service Worker:', err));
+    navigator.serviceWorker.register('sw.js')
+      .then(() => downloadInBackground())
+      .catch((err) => console.error('Service Worker:', err));
   });
 }

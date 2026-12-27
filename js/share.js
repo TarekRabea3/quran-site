@@ -5,9 +5,11 @@
 // ===================================================
 
 import { toArabicDigits } from './utils.js';
+import { SITE_URL } from './config.js';
+import { isApp, Share } from './native.js';
 
 export function ayahLink(s, a) {
-  return new URL(`surah.html?s=${s}#a${s}-${a}`, location.href).href;
+  return new URL(`surah.html?s=${s}#a${s}-${a}`, isApp ? SITE_URL : location.href).href;
 }
 
 export function shareMessage({ text, surahName, s, a }) {
@@ -17,6 +19,15 @@ export function shareMessage({ text, surahName, s, a }) {
 // بيرجع 'shared' أو 'copied' أو 'cancelled' أو 'failed'
 export async function shareAyah(ayah) {
   const message = shareMessage(ayah);
+
+  if (isApp) {
+    try {
+      await Share.share({ text: message });
+      return 'shared';
+    } catch {
+      return 'cancelled';
+    }
+  }
 
   if (navigator.share) {
     try {

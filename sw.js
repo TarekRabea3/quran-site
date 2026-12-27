@@ -8,7 +8,7 @@
 //   data  : ملفات القرآن والتفسير والبحث (JSON)
 //           ← أي سورة بتفتحها بتتحفظ لوحدها، ومن الإعدادات تقدر تنزّل المصحف كله.
 //             نص القرآن ما بيتغيرش، فبنقرا من الجهاز الأول (cache-first)
-//   fonts : خطوط Google
+//   sounds: الأذان وأذان الفجر (بيتنزلوا في الخلفية من js/offline.js)
 //
 // الصوت (EveryAyah) مش بيعدّي على هنا خالص: بيتشغل من النت مباشرة.
 //
@@ -16,17 +16,18 @@
 // زوّد رقم النسخة اللي تحت عشان الأجهزة تاخد النسخة الجديدة.
 // ===================================================
 
-const VERSION = 'v2'; // v2: الختمة والأذكار والمحفوظات والتفسير
+const VERSION = 'v3'; // v3: مواقيت الصلاة والأذان، والخطوط بقت محلية
 const SHELL_CACHE = `shell-${VERSION}`;
 const DATA_CACHE = 'quran-data-v1'; // نفس الاسم في js/offline.js
-const FONT_CACHE = 'fonts-v1';
-const KEEP = [SHELL_CACHE, DATA_CACHE, FONT_CACHE];
+const SOUND_CACHE = 'sounds-v1'; // نفس الاسم في js/offline.js
+const KEEP = [SHELL_CACHE, DATA_CACHE, SOUND_CACHE];
 
 // كل ملفات الواجهة (مسارات نسبية لمكان sw.js)
 const SHELL_FILES = [
   './',
   'index.html',
   'surah.html',
+  'prayer.html',
   'settings.html',
   'about.html',
   'khatma.html',
@@ -34,6 +35,23 @@ const SHELL_FILES = [
   'bookmarks.html',
   'manifest.webmanifest',
   'css/style.css',
+  'fonts/fonts.css',
+  'fonts/amiri-arabic-400-normal.woff2',
+  'fonts/amiri-arabic-700-normal.woff2',
+  'fonts/amiri-latin-400-normal.woff2',
+  'fonts/amiri-latin-700-normal.woff2',
+  'fonts/amiri-quran-arabic-400-normal.woff2',
+  'fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2',
+  'fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2',
+  'fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2',
+  'fonts/ibm-plex-sans-arabic-latin-400-normal.woff2',
+  'fonts/ibm-plex-sans-arabic-latin-500-normal.woff2',
+  'fonts/ibm-plex-sans-arabic-latin-600-normal.woff2',
+  'logo/logo.svg',
+  'logo/logo-light.svg',
+  'js/vendor/adhan.min.js',
+  'js/native.js',
+  'js/prayer-times.js',
   'js/theme.js',
   'js/config.js',
   'js/layout.js',
@@ -53,14 +71,15 @@ const SHELL_FILES = [
   'js/pages/settings.js',
   'js/pages/about.js',
   'js/pages/khatma.js',
+  'js/pages/prayer.js',
   'js/pages/azkar.js',
   'js/pages/bookmarks.js',
-  'icons/icon.svg',
+  'icons/favicon.svg',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',
   'icons/apple-touch-icon.png',
-  'icons/icon-32.png',
+  'icons/favicon-32.png',
 ];
 
 const scopeUrl = (path) => new URL(path, self.registration.scope).href;
@@ -91,18 +110,14 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // خطوط Google
-  if (url.hostname === 'fonts.googleapis.com') {
-    event.respondWith(staleWhileRevalidate(event, FONT_CACHE, req));
-    return;
-  }
-  if (url.hostname === 'fonts.gstatic.com') {
-    event.respondWith(cacheFirst(FONT_CACHE, req));
-    return;
-  }
-
   // أي موقع تاني (زي EveryAyah): من غير تدخل
   if (url.origin !== self.location.origin) return;
+
+  // الأذان
+  if (url.pathname.includes('/sounds/')) {
+    event.respondWith(cacheFirst(SOUND_CACHE, req));
+    return;
+  }
 
   // بيانات القرآن
   if (url.pathname.includes('/data/')) {
@@ -132,7 +147,7 @@ async function cacheFirst(cacheName, req) {
   const cached = await cache.match(req);
   if (cached) return cached;
   const res = await fetch(req);
-  if (cacheable(res)) cache.put(req, res.clone());
+  if (cacheable(res) && res.status === 200) cache.put(req, res.clone());
   return res;
 }
 

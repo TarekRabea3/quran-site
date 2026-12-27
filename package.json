@@ -1,0 +1,11 @@
+{
+  "name": "rabie-quran",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "أدوات تجهيز البيانات وتطبيق الأندرويد. الموقع نفسه ملفات static ومش محتاج npm.",
+  "scripts": {
+    "data": "node scripts/build-data.mjs",
+    "check": "node scripts/check-prayer-times.mjs"
+  }
+}

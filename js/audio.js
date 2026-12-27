@@ -102,7 +102,9 @@ export function createPlayer({ root, getSurahName, onError = () => {} }) {
     track.addEventListener('pause', () => { if (track === current()) updateButtons(); });
     track.addEventListener('error', () => {
       if (track !== current() || !track.dataset.url) return;
-      onError('تعذّر تشغيل التلاوة. اتأكد من الاتصال وجرّب تاني.');
+      onError(navigator.onLine
+        ? 'تعذّر تشغيل التلاوة. اتأكد من الاتصال وجرّب تاني.'
+        : 'التلاوة الصوتية محتاجة نت. القراءة والتفسير شغالين عادي.');
       updateButtons();
     });
   });

@@ -8,6 +8,7 @@ import { loadSurah, logLoadError } from '../data.js';
 import { getReciterId, setReciterId } from '../storage.js';
 import { RECITERS, getReciterById } from '../reciters.js';
 import { escapeHtml, toArabicDigits } from '../utils.js';
+import { isApp } from '../native.js';
 import { offlineSupported, offlineStatus, downloadAll } from '../offline.js';
 
 const fontOptions = document.getElementById('font-options');
@@ -60,12 +61,13 @@ function showOffline(saved, total) {
   offlineBar.style.width = `${Math.round((saved / total) * 100)}%`;
   const done = saved >= total;
   offlineText.textContent = done
-    ? 'المصحف كله والتفسير متنزلين على جهازك.'
+    ? 'المصحف كله والتفسير والأذان متنزلين على جهازك.'
     : `متنزّل على جهازك: ${toArabicDigits(saved)} من ${toArabicDigits(total)} ملف`;
   offlineBtn.hidden = done;
 }
 
-if (offlineSupported()) {
+// التطبيق كل ملفاته جواه، فمش محتاج تنزيل
+if (!isApp && offlineSupported()) {
   offlineSection.hidden = false;
   offlineStatus().then(({ saved, total }) => showOffline(saved, total)).catch(() => {});
 

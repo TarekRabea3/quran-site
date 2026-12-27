@@ -8,16 +8,15 @@
   <meta name="theme-color" content="#FBF7EE">
   <!-- التطبيق (PWA) والأيقونات -->
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="ربيع القرآن">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <!-- الوضع الليلي لازم يتطبق قبل ما الصفحة تظهر -->
   <script src="js/theme.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/pages/home.js"></script>
 </head>
@@ -26,18 +25,15 @@
   <!-- ===== الشريط العلوي ===== -->
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="brand" href="index.html">
-        <svg class="brand__logo" viewBox="0 0 40 40" aria-hidden="true">
-          <rect x="6" y="6" width="28" height="28" rx="3" fill="none" stroke="var(--gold)" stroke-width="1.8" transform="rotate(45 20 20)"/>
-          <rect x="8" y="8" width="24" height="24" rx="3" fill="none" stroke="var(--primary)" stroke-width="1.8"/>
-          <circle cx="20" cy="20" r="4" fill="var(--gold)"/>
-        </svg>
-        <span data-site-name>ربيع القرآن</span>
+      <a class="brand" href="index.html" aria-label="ربيع القرآن، الرئيسية">
+        <img class="brand__img brand__img--light" src="logo/logo.svg" alt="" width="128" height="40">
+        <img class="brand__img brand__img--dark" src="logo/logo-light.svg" alt="" width="128" height="40">
       </a>
       <div class="site-header__end">
         <!-- قايمة التابلت والكمبيوتر -->
         <nav class="top-nav" aria-label="القائمة الرئيسية">
           <a href="index.html" aria-current="page">الرئيسية</a>
+          <a href="prayer.html">الصلاة</a>
           <a href="khatma.html">الختمة</a>
           <a href="azkar.html">الأذكار</a>
           <a href="bookmarks.html">المحفوظات</a>
@@ -137,7 +133,7 @@
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <p class="site-footer__dedication">صدقة جارية عن روح <span data-father-name>ربيع</span>، رحمه الله وغفر له</p>
-      <p>نص القرآن الكريم من <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil.net</a> · <a href="about.html">عن الموقع</a></p>
+      <p>نص القرآن الكريم من <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil.net</a> · <a href="about.html">عن ربيع القرآن</a></p>
     </div>
   </footer>
 
@@ -148,6 +144,9 @@
     </a>
     <a href="surah.html?page=1" data-mushaf-link>
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.5 4.5 6.5 4 3 4v15c3.5 0 6.5.5 9 2 2.5-1.5 5.5-2 9-2V4c-3.5 0-6.5.5-9 2zM12 6v15"/></svg>المصحف
+    </a>
+    <a href="prayer.html">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20v-7M19 20v-7M8 20v-5c0-3.5 4-4.5 4-8 0 3.5 4 4.5 4 8v5M12 3v2"/></svg>الصلاة
     </a>
     <a href="bookmarks.html">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>المحفوظات

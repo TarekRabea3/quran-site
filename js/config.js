@@ -8,3 +8,6 @@ export const SITE_NAME = 'ربيع القرآن';
 
 // اسم الوالد، رحمه الله — بيظهر في الإهداء
 export const FATHER_NAME = 'ربيع';
+
+// لينك الموقع المنشور — التطبيق بيستخدمه في مشاركة الآيات
+export const SITE_URL = 'https://tarekrabea3.github.io/quran-site/';

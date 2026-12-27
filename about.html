@@ -1,21 +1,20 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-page-title="عن الموقع">
+<html lang="ar" dir="rtl" data-page-title="عن التطبيق">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>عن الموقع — ربيع القرآن</title>
+  <title>عن التطبيق — ربيع القرآن</title>
   <meta name="theme-color" content="#FBF7EE">
   <!-- التطبيق (PWA) والأيقونات -->
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="ربيع القرآن">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <script src="js/theme.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/pages/about.js"></script>
 </head>
@@ -24,17 +23,14 @@
   <!-- ===== الشريط العلوي ===== -->
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="brand" href="index.html">
-        <svg class="brand__logo" viewBox="0 0 40 40" aria-hidden="true">
-          <rect x="6" y="6" width="28" height="28" rx="3" fill="none" stroke="var(--gold)" stroke-width="1.8" transform="rotate(45 20 20)"/>
-          <rect x="8" y="8" width="24" height="24" rx="3" fill="none" stroke="var(--primary)" stroke-width="1.8"/>
-          <circle cx="20" cy="20" r="4" fill="var(--gold)"/>
-        </svg>
-        <span data-site-name>ربيع القرآن</span>
+      <a class="brand" href="index.html" aria-label="ربيع القرآن، الرئيسية">
+        <img class="brand__img brand__img--light" src="logo/logo.svg" alt="" width="128" height="40">
+        <img class="brand__img brand__img--dark" src="logo/logo-light.svg" alt="" width="128" height="40">
       </a>
       <div class="site-header__end">
         <nav class="top-nav" aria-label="القائمة الرئيسية">
           <a href="index.html">الرئيسية</a>
+          <a href="prayer.html">الصلاة</a>
           <a href="khatma.html">الختمة</a>
           <a href="azkar.html">الأذكار</a>
           <a href="bookmarks.html">المحفوظات</a>
@@ -50,7 +46,7 @@
   </header>
 
   <main class="container container--narrow page">
-    <h1 class="page__title">عن الموقع</h1>
+    <h1 class="page__title">عن ربيع القرآن</h1>
 
     <!-- الإهداء -->
     <section class="dedication" aria-label="الإهداء">
@@ -65,7 +61,7 @@
     <section class="card settings-section" aria-labelledby="about-title">
       <h2 class="settings-section__title" id="about-title"><span data-site-name>ربيع القرآن</span></h2>
       <ul class="about-points">
-        <li>موقع مجاني بالكامل لقراءة القرآن الكريم والاستماع له.</li>
+        <li>مجاني بالكامل: قراءة القرآن الكريم والاستماع له، ومواقيت الصلاة.</li>
         <li>من غير إعلانات، ومن غير تسجيل دخول ولا حسابات.</li>
         <li>كل إعداداتك ومحفوظاتك بتتحفظ على جهازك بس.</li>
       </ul>
@@ -103,10 +99,29 @@
           </dd>
         </div>
         <div class="source">
+          <dt>الأذان وأذان الفجر</dt>
+          <dd>
+            <a href="https://github.com/nandxorandor/Athan" target="_blank" rel="noopener">تسجيل Ahmed Khalaf</a>
+            <p>برخصة <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>، مع تعديل مستوى الصوت.</p>
+          </dd>
+        </div>
+        <div class="source">
+          <dt>حساب مواقيت الصلاة</dt>
+          <dd>
+            <a href="https://github.com/batoulapps/adhan-js" target="_blank" rel="noopener">مكتبة adhan من Batoul Apps</a>
+            <p>برخصة <a href="js/vendor/adhan-LICENSE.txt">MIT</a>، بطريقة الهيئة المصرية العامة للمساحة.</p>
+          </dd>
+        </div>
+        <div class="source">
+          <dt>الأذكار</dt>
+          <dd><p>مصدر كل ذكر مكتوب تحته في <a href="azkar.html">صفحة الأذكار</a>.</p></dd>
+        </div>
+        <div class="source">
           <dt>الخطوط</dt>
           <dd>
-            <a href="https://fonts.google.com" target="_blank" rel="noopener">Google Fonts</a>
-            <p>Amiri Quran و Amiri و IBM Plex Sans Arabic.</p>
+            <a href="https://github.com/aliftype/amiri" target="_blank" rel="noopener">Amiri وAmiri Quran</a>
+            <a href="https://github.com/IBM/plex" target="_blank" rel="noopener">IBM Plex Sans Arabic</a>
+            <p>برخصة SIL OFL 1.1: <a href="fonts/Amiri-LICENSE.txt">Amiri</a>، <a href="fonts/AmiriQuran-LICENSE.txt">Amiri Quran</a>، <a href="fonts/IBMPlexSansArabic-LICENSE.txt">IBM Plex</a>.</p>
           </dd>
         </div>
       </dl>
@@ -127,6 +142,9 @@
     </a>
     <a href="surah.html?page=1" data-mushaf-link>
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.5 4.5 6.5 4 3 4v15c3.5 0 6.5.5 9 2 2.5-1.5 5.5-2 9-2V4c-3.5 0-6.5.5-9 2zM12 6v15"/></svg>المصحف
+    </a>
+    <a href="prayer.html">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20v-7M19 20v-7M8 20v-5c0-3.5 4-4.5 4-8 0 3.5 4 4.5 4 8v5M12 3v2"/></svg>الصلاة
     </a>
     <a href="bookmarks.html">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>المحفوظات

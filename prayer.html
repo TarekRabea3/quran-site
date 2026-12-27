@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-page-title="مواقيت الصلاة">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>مواقيت الصلاة — ربيع القرآن</title>
+  <meta name="theme-color" content="#FBF7EE">
+  <!-- التطبيق (PWA) والأيقونات -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ربيع القرآن">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/pages/prayer.js"></script>
+</head>
+<body class="has-bottom-nav">
+
+  <!-- ===== الشريط العلوي ===== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="ربيع القرآن، الرئيسية">
+        <img class="brand__img brand__img--light" src="logo/logo.svg" alt="" width="128" height="40">
+        <img class="brand__img brand__img--dark" src="logo/logo-light.svg" alt="" width="128" height="40">
+      </a>
+      <div class="site-header__end">
+        <nav class="top-nav" aria-label="القائمة الرئيسية">
+          <a href="index.html">الرئيسية</a>
+          <a href="prayer.html" aria-current="page">الصلاة</a>
+          <a href="khatma.html">الختمة</a>
+          <a href="azkar.html">الأذكار</a>
+          <a href="bookmarks.html">المحفوظات</a>
+        </nav>
+        <a class="icon-btn header-settings" href="settings.html" aria-label="الإعدادات">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+        </a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="الوضع الليلي">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== الصلاة الجاية ===== -->
+    <section class="prayer-hero" aria-label="الصلاة الجاية">
+      <div class="container container--narrow">
+        <div class="prayer-hero__top">
+          <h1 class="prayer-hero__title">مواقيت الصلاة</h1>
+          <select class="prayer-hero__city" id="city" aria-label="المدينة"></select>
+        </div>
+        <svg class="prayer-hero__arc" id="arc" viewBox="0 0 360 170" aria-hidden="true"></svg>
+        <p class="prayer-hero__next" id="next-name">&nbsp;</p>
+        <p class="prayer-hero__left" id="left" role="timer">&nbsp;</p>
+        <p class="prayer-hero__date" id="date"></p>
+        <button class="btn prayer-hero__geo" type="button" id="geo" hidden>استخدم موقعي</button>
+        <p class="prayer-hero__note" id="geo-note" hidden></p>
+      </div>
+    </section>
+
+    <div class="container container--narrow page">
+      <section aria-labelledby="rows-title">
+        <h2 class="prayer-title" id="rows-title">مواقيت اليوم</h2>
+        <div class="card prayer-rows" id="rows"></div>
+      </section>
+
+      <section class="card settings-section" aria-labelledby="sound-title">
+        <h2 class="settings-section__title" id="sound-title">صوت الأذان</h2>
+        <p class="settings-section__text" id="sound-state" aria-live="polite"></p>
+        <div class="prayer-btns">
+          <button class="btn btn--primary" type="button" id="adhan-on">فعّل الأذان</button>
+          <button class="btn btn--secondary" type="button" id="test-adhan">جرّب الأذان</button>
+          <button class="btn btn--secondary" type="button" id="test-fajr">جرّب أذان الفجر</button>
+          <button class="btn btn--secondary" type="button" id="test-minute" hidden>جرّبه بعد دقيقة والشاشة مقفولة</button>
+        </div>
+        <!-- بتظهر لو ملف الصوت مش موجود (متصفح بس) -->
+        <label class="prayer-pick" id="pick-adhan" hidden><span>اختار ملف الأذان من موبايلك</span><input type="file" accept="audio/*,.ogg,.mp3"></label>
+        <label class="prayer-pick" id="pick-fajr" hidden><span>اختار ملف أذان الفجر</span><input type="file" accept="audio/*,.ogg,.mp3"></label>
+        <!-- أذونات التطبيق (أندرويد بس) -->
+        <div class="prayer-perms" id="perms" hidden></div>
+        <p class="settings-section__note" id="sound-note">الأذان هنا بيشتغل طول ما الصفحة مفتوحة.</p>
+        <p class="settings-section__note">الأذان وأذان الفجر: تسجيل <a href="https://github.com/nandxorandor/Athan" target="_blank" rel="noopener">Ahmed Khalaf</a>، برخصة <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>، مع تعديل مستوى الصوت.</p>
+      </section>
+
+      <details class="card prayer-adjust">
+        <summary>تعديل المواعيد بالدقايق</summary>
+        <p class="settings-section__note">لو في فرق بسيط عن المسجد اللي جنبك.</p>
+        <div id="adjust"></div>
+        <p class="settings-section__note">الحساب بطريقة الهيئة المصرية العامة للمساحة، والعصر على رأي الجمهور.</p>
+      </details>
+    </div>
+  </main>
+
+  <!-- شريط الأذان الشغال -->
+  <div class="adhan-bar" id="adhan-bar" role="status" hidden>
+    <b id="adhan-text"></b>
+    <button class="btn adhan-bar__stop" type="button" id="adhan-stop">إيقاف</button>
+  </div>
+
+
+  <!-- ===== الفوتر ===== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__dedication">صدقة جارية عن روح <span data-father-name>ربيع</span>، رحمه الله وغفر له</p>
+      <p>نص القرآن الكريم من <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil.net</a> · <a href="about.html">عن ربيع القرآن</a></p>
+    </div>
+  </footer>
+
+  <!-- ===== الشريط اللي تحت (موبايل) ===== -->
+  <nav class="bottom-nav" aria-label="التنقل">
+    <a href="index.html">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-6h-6v6H4z"/></svg>الرئيسية
+    </a>
+    <a href="surah.html?page=1" data-mushaf-link>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.5 4.5 6.5 4 3 4v15c3.5 0 6.5.5 9 2 2.5-1.5 5.5-2 9-2V4c-3.5 0-6.5.5-9 2zM12 6v15"/></svg>المصحف
+    </a>
+    <a href="prayer.html" aria-current="page">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20v-7M19 20v-7M8 20v-5c0-3.5 4-4.5 4-8 0 3.5 4 4.5 4 8v5M12 3v2"/></svg>الصلاة
+    </a>
+    <a href="bookmarks.html">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>المحفوظات
+    </a>
+    <a href="settings.html">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>الإعدادات
+    </a>
+  </nav>
+
+</body>
+</html>
