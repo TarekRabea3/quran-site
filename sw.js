@@ -106,7 +106,7 @@ self.addEventListener('fetch', (event) => {
 
   // بيانات القرآن
   if (url.pathname.includes('/data/')) {
-    // meta و azkar ممكن يتعدلوا (الأذكار بعد مراجعة المشايخ): من الجهاز ونحدّث في الخلفية
+    // meta و azkar ممكن يتعدلوا (تعديل في الأذكار مثلاً): من الجهاز ونحدّث في الخلفية
     if (/\/(meta|azkar)\.json$/.test(url.pathname)) event.respondWith(staleWhileRevalidate(event, DATA_CACHE, req));
     else event.respondWith(cacheFirst(DATA_CACHE, req));
     return;

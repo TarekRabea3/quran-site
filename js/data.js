@@ -42,5 +42,5 @@ export const loadSearchIndex = () => loadJson('data/search-index.json');
 // التفسير الميسر لسورة واحدة
 export const loadTafsir = (n) => loadJson(`data/tafsir/${pad3(n)}.json`);
 
-// الأذكار (data/azkar.json — بتتراجع مع المشايخ)
+// الأذكار (data/azkar.json)
 export const loadAzkar = () => loadJson('data/azkar.json');

@@ -1,6 +1,6 @@
 // ===================================================
 // الأذكار: تابين (الصباح / المساء)
-// النصوص من data/azkar.json (منقولة من CLAUDE.md، وبتتراجع مع المشايخ).
+// النصوص من data/azkar.json ، وتحت كل ذكر مصدره.
 // كل ذكر ليه عداد تنازلي، والعداد بيرجع من الأول كل يوم.
 // ===================================================
 
@@ -27,6 +27,7 @@ function cardHtml(z, used) {
   const done = left === 0;
   return `<li class="zikr${done ? ' is-done' : ''}">
     <p class="zikr__text">${escapeHtml(z.text)}</p>
+    <p class="zikr__source">المصدر: <a href="${escapeHtml(z.url)}" target="_blank" rel="noopener">${escapeHtml(z.source)}</a></p>
     <div class="zikr__foot">
       <span class="zikr__note">التكرار: ${repeatLabel(z.count)}</span>
       <button class="zikr__count" type="button" data-zikr="${z.id}" ${done ? 'aria-disabled="true"' : ''}

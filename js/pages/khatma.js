@@ -55,8 +55,7 @@ function todayHtml(k, plan) {
       <h2 class="khatma-today__title" id="today-title">تمت الختمة</h2>
       <p class="khatma-today__range">تقبل الله منك</p><!-- الجملة دي من ملف التصميم -->
       <div class="khatma-today__actions">
-        <a class="btn btn--primary" href="#dua">دعاء ختم القرآن</a>
-        <button class="btn btn--secondary" type="button" data-restart>ابدأ ختمة جديدة</button>
+        <button class="btn btn--primary" type="button" data-restart>ابدأ ختمة جديدة</button>
       </div>
     </section>`;
   }
@@ -147,12 +146,6 @@ root.addEventListener('submit', (e) => {
   }
   startKhatma(days);
 });
-
-// لينك «دعاء ختم القرآن» يفتح الصندوق
-document.addEventListener('click', (e) => {
-  if (e.target.closest('a[href="#dua"]')) document.getElementById('dua').open = true;
-});
-if (location.hash === '#dua') document.getElementById('dua').open = true;
 
 // ---------- البداية ----------
 loadMeta()

@@ -1412,6 +1412,7 @@ button { cursor: pointer; }
 .khatma-today__title { font-size: 26px; line-height: 1.5; }
 .khatma-today__range { font-size: 14px; color: var(--muted); }
 .khatma-today__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+.khatma-today__actions .btn:only-child { grid-column: 1 / -1; }
 .khatma-today__actions .btn { min-height: 48px; padding-inline: 8px; }
 
 /* أيام الختمة */
@@ -1444,24 +1445,6 @@ button { cursor: pointer; }
 .khatma-day.is-today { border: 2px solid var(--gold); color: var(--tab-active-text); }
 .khatma-undo { align-self: flex-start; font-size: 14px; font-weight: 500; }
 
-/* دعاء ختم القرآن (placeholder لحد المراجعة) */
-.khatma-dua summary {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 60px;
-  padding-inline: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  list-style: none;
-}
-.khatma-dua summary::-webkit-details-marker { display: none; }
-.khatma-dua summary span { flex: 1; }
-.khatma-dua summary .icon { color: var(--gold); }
-.khatma-dua .khatma-dua__arrow { color: var(--icon-muted); width: 18px; height: 18px; transition: transform .2s; }
-.khatma-dua[open] .khatma-dua__arrow { transform: rotate(-90deg); }
-.khatma-dua__text { padding: 0 16px 18px; color: var(--muted-strong); font-family: var(--font-title); font-size: 18px; }
-
 /* الأذكار */
 .azkar-list { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
 .zikr {
@@ -1475,6 +1458,8 @@ button { cursor: pointer; }
 }
 .zikr.is-done { background: var(--title-bg); }
 .zikr__text { font-family: var(--font-title); font-size: 21px; line-height: 1.9; }
+.zikr__source { font-size: 13px; color: var(--muted); }
+.zikr__source a { display: inline-block; padding-block: 6px; color: var(--primary); }
 .zikr__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .zikr__note { font-size: 13px; color: var(--muted); }
 .zikr__count {
